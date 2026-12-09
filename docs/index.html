@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Septic Verdict — Nurse It, Replace It, or Connect?</title>
+<meta name="description" content="Price three roads for an aging septic system honestly: nurse it, replace it, or connect to municipal sewer — with failure risk priced in, not wished away.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-32.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<style>
+:root{--bg:#0C150D;--surface:#142014;--text:#EFF0E2;--accent:#A89B5C;--accent2:#2E4A2E;--muted:#B9BCA6;--line:#2E4A2E;--bad:#C96A4A;--good:#9DBE7A}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 50% -100px,#1a2b1a,var(--bg));color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding:24px 18px 60px}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;color:var(--accent);font-size:.72rem;text-align:center}
+h1{font-size:clamp(2rem,6vw,3.4rem);text-align:center;margin:.2em 0 .1em;font-weight:600}
+.sub{text-align:center;color:var(--muted);font-style:italic;max-width:640px;margin:0 auto 8px}
+.orn{text-align:center;color:var(--accent);letter-spacing:.6em;margin:10px 0 20px}
+.card{background:linear-gradient(180deg,#182818,var(--surface));border:1px solid var(--line);border-radius:6px;padding:20px;margin:16px 0;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.card h2{margin:0 0 4px;font-size:1.25rem;color:var(--accent);font-weight:600}
+.card h2::before{content:"❦ ";color:var(--accent2);filter:brightness(2)}
+.hint{color:var(--muted);font-size:.9rem;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label{display:block;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+input,select{width:100%;margin-top:5px;background:#0C150D;border:1px solid var(--line);color:var(--text);padding:10px;border-radius:4px;font-family:inherit;font-size:1rem}
+input:focus,select:focus{outline:1px solid var(--accent)}
+.check{display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-size:.95rem;color:var(--text)}
+.check input{width:auto;margin:0}
+button{background:var(--accent2);color:var(--text);border:1px solid var(--accent);padding:11px 18px;border-radius:4px;font-family:inherit;font-size:1rem;cursor:pointer}
+button.gold{background:var(--accent);color:#141a0c;font-weight:bold}
+button.ghost{background:transparent}
+button:hover{filter:brightness(1.15)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.seal{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.badge{width:132px;height:132px;border-radius:50%;border:3px double var(--accent);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-weight:bold;letter-spacing:.05em;color:var(--accent);background:radial-gradient(circle at 35% 30%,#223a22,#101c10);transform:rotate(-6deg);flex:none;font-size:.95rem}
+.hero{font-size:clamp(1.7rem,5vw,2.6rem);color:var(--accent);margin:0}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:8px 6px;text-align:right;border-bottom:1px solid #223322}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--accent);font-weight:600}
+.bar{display:flex;height:22px;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:10px 0}
+.bar div{height:100%}
+.small{font-size:.88rem;color:var(--muted)}
+.win{color:var(--good);font-weight:bold}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{font-size:.9rem;padding:8px 12px}
+.saved div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #223322;flex-wrap:wrap}
+@media(max-width:560px){.badge{width:110px;height:110px}}
+</style></head><body><div class="wrap">
+<div class="eyebrow">The Bull Brew · Daily Tool № 72</div>
+<h1>The Septic Verdict</h1>
+<p class="sub">An old septic system is not a mystery. It is a bill with a date you do not get to pick. Price all three roads — nurse it, replace it, or connect to the sewer — with the failure risk priced in, not wished away.</p>
+<div class="orn">❦ · ❦ · ❦</div>
+
+<div class="card"><h2>Presets</h2><p class="hint">Start from a familiar house, then make the numbers yours.</p>
+<div class="presets" id="presets"></div></div>
+
+<div class="card"><h2>The System You Have</h2><p class="hint">Age and overload are what kill drain fields. Be honest about both.</p>
+<div class="grid">
+<label>System age (years)<input id="age" type="number" value="24" min="0" step="1"></label>
+<label>Bedrooms the house has<input id="beds" type="number" value="3" min="1" step="1"></label>
+<label>People living there<input id="people" type="number" value="4" min="1" step="1"></label>
+<label>Years since last pumped<input id="pumped" type="number" value="4" min="0" step="0.5"></label>
+<label>Years you plan to hold<input id="hold" type="number" value="10" min="1" step="1"></label>
+<label>Pumping cost ($)<input id="pumpCost" type="number" value="450" min="0" step="10"></label>
+<label>Maintenance &amp; inspections ($/yr)<input id="maint" type="number" value="150" min="0" step="10"></label>
+<label style="justify-content:flex-end"><span class="check"><input id="inspected" type="checkbox" checked> A septic inspection has actually passed</span></label>
+</div></div>
+
+<div class="card"><h2>The Three Roads</h2><p class="hint">Replacement is the quote on paper. Sewer is the tap fee, the trench, and a bill that never stops.</p>
+<div class="grid">
+<label>Replace the system ($)<input id="replaceCost" type="number" value="28000" min="0" step="100"></label>
+<label>Repair quote today ($)<input id="repairCost" type="number" value="3500" min="0" step="100"></label>
+<label>Years the repair buys<input id="repairLife" type="number" value="4" min="0" step="0.5"></label>
+<label style="justify-content:flex-end"><span class="check"><input id="sewerAvail" type="checkbox" checked> Municipal sewer is available</span></label>
+<label>Sewer tap / connection fee ($)<input id="tapFee" type="number" value="6500" min="0" step="100"></label>
+<label>Feet of trench to the line<input id="trenchFt" type="number" value="60" min="0" step="5"></label>
+<label>Trenching cost ($/ft)<input id="trenchRate" type="number" value="45" min="0" step="1"></label>
+<label>Monthly sewer bill ($)<input id="sewerBill" type="number" value="68" min="0" step="1"></label>
+<label>Sewer bill increase (%/yr)<input id="sewerEsc" type="number" value="3" min="0" step="0.5"></label>
+<label>Decommission old tank ($)<input id="decom" type="number" value="1800" min="0" step="100"></label>
+</div>
+<div class="row"><button class="gold" id="calc">Get the verdict</button><button class="ghost" id="copyBtn">Copy summary</button><button class="ghost" id="saveBtn">Save this case</button></div>
+</div>
+
+<div class="card" id="out" style="display:none">
+<div class="seal"><div class="badge" id="seal">—</div><div style="flex:1;min-width:240px">
+<p class="hero" id="headline">—</p><p id="verdictText" style="margin:.3em 0"></p>
+<p class="small" id="riskLine"></p></div></div>
+<div class="orn">❦ · ❦ · ❦</div>
+<h2>The Ledger — Expected Cost Over Your Hold</h2>
+<table><thead><tr><th>Road</th><th>Upfront</th><th>Running</th><th>Failure risk priced</th><th>Total</th></tr></thead><tbody id="ledger"></tbody></table>
+<div class="bar" id="anatomy"></div><p class="small" id="anatomyText"></p>
+<table><thead><tr><th>Solver</th><th>Answer</th></tr></thead><tbody>
+<tr><td style="text-align:left">Break-even monthly sewer bill (connect ties the cheapest septic road)</td><td id="beBill">—</td></tr>
+<tr><td style="text-align:left">Chance this system fails during your hold</td><td id="failChance">—</td></tr>
+<tr><td style="text-align:left">Cost per year of the winning road</td><td id="perYear">—</td></tr>
+</tbody></table>
+<h2 style="margin-top:22px">Sensitivity — Nurse-It Cost by Annual Failure Chance</h2>
+<p class="hint">If the true failure odds are worse than the model thinks, nursing it gets expensive fast.</p>
+<table><thead><tr><th>Annual failure chance</th><th>Chance of ≥1 failure in hold</th><th>Nurse-it expected total</th></tr></thead><tbody id="sens"></tbody></table>
+<p class="small">Method: annual failure chance starts at 1.5% for a young system and climbs 0.6 points per year past age 12, plus 3 points if the house is overloaded (more than 2 people per bedroom) and 2 points if pumping is overdue by 5+ years, capped at 25%. A mid-hold failure is priced as an emergency replacement at 115% of quote. The repair road delays replacement by the repair's life, then replaces at today's quote. Sewer running costs escalate yearly. Estimates only — get a real inspection and real quotes before signing anything.</p>
+</div>
+
+<div class="card"><h2>Saved Cases</h2><div class="saved" id="saved"><p class="small">Nothing saved yet. Saved cases live only in this browser.</p></div></div>
+<p class="small" style="text-align:center">❦ Built for buyers of older houses, landlords, and anyone staring at a septic quote. Photos and inspections over agent copy, always. ❦</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+const num=id=>{const v=parseFloat($(id).value);return isNaN(v)?0:v};
+const PRESETS={
+ 'The Grandmother House':{age:32,beds:3,people:2,pumped:6,hold:10,pumpCost:450,maint:150,inspected:false,replaceCost:30000,repairCost:4200,repairLife:3,sewerAvail:false,tapFee:6500,trenchFt:120,trenchRate:45,sewerBill:68,sewerEsc:3,decom:1800},
+ 'Newer Subdivision':{age:9,beds:4,people:5,pumped:2,hold:10,pumpCost:475,maint:175,inspected:true,replaceCost:26000,repairCost:2500,repairLife:5,sewerAvail:false,tapFee:6000,trenchFt:80,trenchRate:42,sewerBill:62,sewerEsc:3,decom:1700},
+ 'Sewer Next Door':{age:26,beds:3,people:4,pumped:4,hold:10,pumpCost:450,maint:150,inspected:true,replaceCost:28000,repairCost:3500,repairLife:4,sewerAvail:true,tapFee:6500,trenchFt:60,trenchRate:45,sewerBill:68,sewerEsc:3,decom:1800},
+ 'The Cabin Lot':{age:18,beds:2,people:2,pumped:3,hold:15,pumpCost:500,maint:120,inspected:false,replaceCost:24000,repairCost:3000,repairLife:5,sewerAvail:false,tapFee:9000,trenchFt:300,trenchRate:50,sewerBill:55,sewerEsc:3,decom:1500}
+};
+function applyPreset(name){const p=PRESETS[name];for(const k in p){const el=$(k);if(!el)continue;if(el.type==='checkbox')el.checked=p[k];else el.value=p[k]}compute()}
+const pr=$('presets');Object.keys(PRESETS).forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>applyPreset(n);pr.appendChild(b)});
+function annualRisk(age,beds,people,pumped){let r=0.015+Math.max(0,age-12)*0.006;if(people>beds*2)r+=0.03;if(pumped>=5)r+=0.02;return Math.min(0.25,Math.max(0.01,r))}
+function sewerRunning(bill,esc,hold){let t=0,b=bill*12;for(let y=0;y<hold;y++){t+=b;b*=1+esc/100}return t}
+function model(sewerBillOverride){
+ const age=num('age'),beds=num('beds'),people=num('people'),pumped=num('pumped'),hold=Math.max(1,num('hold'));
+ const pumpCost=num('pumpCost'),maint=num('maint'),replace=num('replaceCost'),repair=num('repairCost'),repairLife=num('repairLife');
+ const bill=sewerBillOverride!==undefined?sewerBillOverride:num('sewerBill');
+ const risk=annualRisk(age,beds,people,pumped);
+ const failProb=1-Math.pow(1-risk,hold);
+ const pumps=Math.max(1,Math.round(hold/3));
+ const running=pumps*pumpCost+maint*hold;
+ const nurse={up:0,run:running,riskCost:failProb*replace*1.15,total:running+failProb*replace*1.15};
+ const newRisk=0.01,newFail=1-Math.pow(1-newRisk,hold);
+ const repl={up:replace,run:running,riskCost:newFail*replace*0.5,total:replace+running+newFail*replace*0.5};
+ const yearsLeft=Math.max(0,hold-repairLife);
+ const failAfter=1-Math.pow(1-risk,yearsLeft);
+ const rep={up:repair,run:running,riskCost:failAfter*replace,total:repair+running+failAfter*replace,label:'Repair, then replace'};
+ const roads=[{name:'Nurse it',...nurse},{name:'Replace now',...repl},{name:rep.label,...rep}];
+ let sewer=null;
+ if($('sewerAvail').checked){const up=num('tapFee')+num('trenchFt')*num('trenchRate')+num('decom');const run=sewerRunning(bill,num('sewerEsc'),hold);sewer={name:'Connect to sewer',up,run,riskCost:0,total:up+run};roads.push(sewer)}
+ roads.sort((a,b)=>a.total-b.total);
+ return{risk,failProb,roads,sewer,hold};
+}
+let last=null;
+function compute(){
+ const m=model();last=m;const best=m.roads[0],second=m.roads[1];
+ let seal,head,text;
+ if(!$('inspected').checked&&(num('age')>=20||m.risk>=0.08)){seal='VERIFY FIRST';head='Do not price this house until a septic inspection passes.';text='The system is old or risky and nobody has actually inspected it. An inspection costs a few hundred dollars; a failed drain field costs tens of thousands. Verify first, negotiate second.'}
+ else if(best.name==='Connect to sewer'){seal='CONNECT';head='Connect to the sewer and never think about a drain field again.';text='Sewer wins by '+money(second.total-best.total)+' over your hold — and it deletes the failure lottery entirely. A monthly bill you can read beats a buried bill you cannot.'}
+ else if(best.name==='Replace now'){seal='REPLACE NOW';head='Replace it on your schedule, not the emergency schedule.';text='Planned replacement beats nursing it by '+money(second.total-best.total)+'. Emergency replacements carry a premium and arrive at the worst possible moment — usually with guests in the house.'}
+ else if(best.name.startsWith('Repair')){seal='REPAIR & HOLD';head='The repair buys real years. Take them.';text='Repairing now and replacing later is the cheapest road by '+money(second.total-best.total)+'. Just do not mistake bought time for a fixed system — calendar the replacement.'}
+ else{seal='NURSE IT';head='Nurse it — but bank the replacement money anyway.';text='Keeping the current system is cheapest in expectation by '+money(second.total-best.total)+'. Expectation is not a promise: there is a '+(m.failProb*100).toFixed(0)+'% chance it fails during your hold, so the reserve is not optional.'}
+ if(second&&second.total-best.total<=750&&seal!=='VERIFY FIRST'){seal='CLOSE CALL';head='This one is close enough that the risk decides, not the spreadsheet.';text='The top two roads sit within '+money(second.total-best.total)+' of each other. When the math ties, pick the road that lets you sleep: the one with no buried failure lottery.'}
+ $('seal').textContent=seal;$('headline').textContent=head;$('verdictText').textContent=text;
+ $('riskLine').textContent='Modelled annual failure chance: '+(m.risk*100).toFixed(1)+'% · Chance of at least one failure in '+m.hold+' years: '+(m.failProb*100).toFixed(0)+'% · Emergency replacement priced at '+money(num('replaceCost')*1.15)+'.';
+ $('ledger').innerHTML=m.roads.map((r,i)=>'<tr'+(i===0?' class="win"':'')+'><td>'+r.name+(i===0?' ✓':'')+'</td><td>'+money(r.up)+'</td><td>'+money(r.run)+'</td><td>'+money(r.riskCost)+'</td><td>'+money(r.total)+'</td></tr>').join('');
+ const tot=m.roads.reduce((s,r)=>s+r.total,0);
+ $('anatomy').innerHTML=m.roads.map((r,i)=>'<div style="width:'+(r.total/tot*100).toFixed(1)+'%;background:'+['#A89B5C','#2E4A2E','#8A7A3F','#5C6B3A'][i%4]+'"></div>').join('');
+ $('anatomyText').textContent='Each segment is one road\u2019s share of the combined expected cost. Smaller is better — the winner is the shortest claim on your money.';
+ $('failChance').textContent=(m.failProb*100).toFixed(0)+'%';
+ $('perYear').textContent=money(best.total/m.hold)+' /yr ('+best.name+')';
+ if(m.sewer){let lo=0,hi=1000;for(let i=0;i<50;i++){const mid=(lo+hi)/2;const mm=model(mid);const cheapestSeptic=Math.min(...mm.roads.filter(r=>r.name!=='Connect to sewer').map(r=>r.total));const sw=mm.roads.find(r=>r.name==='Connect to sewer');if(sw.total<cheapestSeptic)lo=mid;else hi=mid}$('beBill').textContent=money((lo+hi)/2)+' /mo'}
+ else $('beBill').textContent='Sewer not available';
+ const rows=[0.01,0.03,0.05,0.08,0.12,0.18,0.25];const hold=m.hold;const running=m.roads.find(r=>r.name==='Nurse it').run;
+ $('sens').innerHTML=rows.map(p=>{const fp=1-Math.pow(1-p,hold);const t=running+fp*num('replaceCost')*1.15;return '<tr'+(Math.abs(p-m.risk)<0.011?' class="win"':'')+'><td>'+(p*100).toFixed(0)+'%</td><td>'+(fp*100).toFixed(0)+'%</td><td>'+money(t)+'</td></tr>'}).join('');
+ $('out').style.display='block';
+}
+$('calc').onclick=compute;
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('change',compute));
+$('copyBtn').onclick=()=>{if(!last)compute();const best=last.roads[0];const txt='The Septic Verdict: '+$('seal').textContent+' — cheapest road: '+best.name+' at '+money(best.total)+' expected over '+last.hold+' years. Failure chance during hold: '+(last.failProb*100).toFixed(0)+'%. Roads: '+last.roads.map(r=>r.name+' '+money(r.total)).join(' · ');navigator.clipboard&&navigator.clipboard.writeText(txt);$('copyBtn').textContent='Copied ✓';setTimeout(()=>$('copyBtn').textContent='Copy summary',1500)};
+function renderSaved(){const s=JSON.parse(localStorage.getItem('septic-verdict')||'[]');$('saved').innerHTML=s.length?s.map((c,i)=>'<div><span><strong>'+c.name+'</strong> — '+c.seal+': '+c.best+' '+c.total+'</span><button data-i="'+i+'">Load</button></div>').join(''):'<p class="small">Nothing saved yet. Saved cases live only in this browser.</p>';$('saved').querySelectorAll('button').forEach(b=>b.onclick=()=>{const c=s[+b.dataset.i];for(const k in c.vals){const el=$(k);if(el){if(el.type==='checkbox')el.checked=c.vals[k];else el.value=c.vals[k]}}compute()})}
+$('saveBtn').onclick=()=>{if(!last)compute();const ids=['age','beds','people','pumped','hold','pumpCost','maint','inspected','replaceCost','repairCost','repairLife','sewerAvail','tapFee','trenchFt','trenchRate','sewerBill','sewerEsc','decom'];const vals={};ids.forEach(id=>{const el=$(id);vals[id]=el.type==='checkbox'?el.checked:el.value});const s=JSON.parse(localStorage.getItem('septic-verdict')||'[]');s.push({name:'Case '+(s.length+1)+' · '+new Date().toLocaleDateString(),seal:$('seal').textContent,best:last.roads[0].name,total:money(last.roads[0].total),vals});localStorage.setItem('septic-verdict',JSON.stringify(s));renderSaved()};
+renderSaved();compute();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script></body></html>
